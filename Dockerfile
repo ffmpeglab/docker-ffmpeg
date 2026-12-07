@@ -53,6 +53,7 @@ ENV \
   SOXR=0.1.3 \
   SRT=1.5.7 \
   SVTAV1=4.2.0 \
+  TENSORFLOW=2.18.1 \
   THEORA=1.2.0 \
   VORBIS=1.3.7 \
   VPLGPURT=26.3.5 \
@@ -975,6 +976,13 @@ RUN \
     --enable-shared && \
   make && \
   make install-strip
+RUN \
+  echo "**** grabbing libtensorflow ****" && \
+  curl -Lf \
+    --retry 5 --retry-all-errors --retry-delay 3 --retry-connrefused --retry-max-time 180 \
+    https://storage.googleapis.com/tensorflow/versions/${TENSORFLOW}/libtensorflow-cpu-linux-x86_64.tar.gz | \
+    tar -xz -C /usr/local && \
+  ldconfig
 
 # main ffmpeg build
 RUN \
@@ -1026,6 +1034,7 @@ RUN \
     --enable-libsoxr \
     --enable-libsrt \
     --enable-libsvtav1 \
+    --enable-libtensorflow \
     --enable-libtheora \
     --enable-libv4l2 \
     --enable-libvidstab \
